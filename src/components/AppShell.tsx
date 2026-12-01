@@ -74,26 +74,28 @@ export function AppShell({
   }
 
   const sidebarBody = (
-    <div className="flex flex-col h-full bg-[#0F172A] text-white">
-      <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+    <div className="flex flex-col h-full bg-white text-[#0F172A] border-r border-slate-200">
+      <div className="px-4 h-16 border-b border-slate-200 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0D9488] text-white font-bold text-sm">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F172A] text-white font-bold text-xs">
             JS
           </span>
           <div>
-            <div className="text-sm font-bold tracking-tight">JanSetu AI</div>
-            <div className="text-[11px] text-slate-400">MP Governance Lab</div>
+            <div className="text-sm font-bold tracking-tight text-[#0F172A]">
+              JanSetu AI
+            </div>
+            <div className="text-[10px] text-slate-500">MP Governance</div>
           </div>
         </Link>
         <button
           onClick={() => setMobileOpen(false)}
-          className="lg:hidden p-1 text-slate-400 hover:text-white"
+          className="lg:hidden p-1 text-slate-400 hover:text-slate-700"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-3 space-y-0.5">
+      <nav className="flex-1 overflow-y-auto p-2.5 space-y-0.5">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active =
@@ -105,25 +107,31 @@ export function AppShell({
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors ${
                 active
-                  ? "bg-[#2563EB] text-white"
-                  : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  ? "bg-slate-100 text-[#0F172A] font-semibold"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]"
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
+              <Icon
+                className={`w-4 h-4 shrink-0 ${
+                  active ? "text-[#2563EB]" : "text-slate-400"
+                }`}
+              />
               <span className="truncate">{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-3 border-t border-slate-800 space-y-2">
-        <div className="text-[11px] text-slate-400 px-1">Switch Demo Role</div>
+      <div className="p-3 border-t border-slate-200 space-y-2 bg-slate-50/70">
+        <div className="text-[11px] text-slate-500 px-1 font-medium">
+          Active Role
+        </div>
         <select
           value={user?.role ?? "state_admin"}
           onChange={(e) => loginAsRole(e.target.value as UserRole)}
-          className="w-full rounded-lg bg-slate-800 border border-slate-700 text-xs text-white px-2.5 py-2"
+          className="w-full rounded-md bg-white border border-slate-300 text-xs text-[#0F172A] px-2.5 py-1.5"
         >
           {DEMO_USERS.map((u) => (
             <option key={u.role} value={u.role}>
@@ -137,7 +145,7 @@ export function AppShell({
             logout();
             router.push("/login");
           }}
-          className="w-full flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 py-1.5 text-xs font-medium cursor-pointer"
+          className="w-full flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 py-1.5 text-xs font-medium cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           Sign Out

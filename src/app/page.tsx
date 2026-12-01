@@ -1,231 +1,244 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BrainCircuit,
-  CopyCheck,
-  MapPin,
-  ShieldCheck,
-  TrendingDown,
-  ClipboardCheck,
-  CheckCircle2,
-} from "lucide-react";
+import { ArrowRight, Check, Lock } from "lucide-react";
 
-const CAPABILITIES = [
+const WORKFLOW_STAGES = [
   {
-    icon: CopyCheck,
-    title: "Repeat Grievance Detection",
-    desc: "TF-IDF, cosine similarity, and spatial-temporal matching detect exact, near-duplicate, and recurring complaints without auto-merging.",
+    step: "01",
+    title: "De-Identified Ingestion",
+    detail:
+      "Authorised CSV exports or CM Helpline 181 webhooks are validated and scrubbed of phone numbers, Aadhaar, PAN, and names before storage.",
   },
   {
-    icon: BrainCircuit,
-    title: "Root-Cause Intelligence",
-    desc: "Synthesizes recurring clusters into probable root causes with supporting evidence, alternative explanations, and officer verification.",
+    step: "02",
+    title: "Repeat & Spatial Clustering",
+    detail:
+      "TF-IDF cosine similarity and block-level grouping surface recurring water, pension, power, ration, and land-record bottlenecks.",
   },
   {
-    icon: MapPin,
-    title: "Madhya Pradesh Geo-Radar",
-    desc: "Interactive district and block hotspot mapping across 10 line departments to pinpoint chronic service-delivery failures.",
+    step: "03",
+    title: "Explainable Root Causes",
+    detail:
+      "Each cluster outputs supporting evidence, alternative explanations, missing data, and verification steps—never a black-box score.",
   },
   {
-    icon: ClipboardCheck,
-    title: "Preventive Action Tracker",
-    desc: "Converts verified root causes into prioritized officer recommendations, team assignments, SLAs, and completion evidence.",
-  },
-  {
-    icon: TrendingDown,
-    title: "Prevention Impact Analytics",
-    desc: "Compares pre- and post-intervention 30-day windows to measure whether ground fixes actually reduced repeat complaints.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Privacy & Advisory Guardrails",
-    desc: "Masks citizen PII from analytics, records all human decisions in immutable audit logs, and never auto-closes complaints.",
+    step: "04",
+    title: "Verified Prevention Impact",
+    detail:
+      "Officers assign actions, upload field evidence, and compare 30-day before/after windows to confirm repeat complaints actually fell.",
   },
 ];
 
-const STEPS = [
-  "Ingest de-identified CM Helpline 181 CSV exports or API batches with staged validation.",
-  "Detect semantic duplicates and spatial-temporal repeat clusters across blocks and villages.",
-  "Identify probable service-delivery root causes with confidence levels and verification steps.",
-  "Recommend, assign, and track preventive interventions, then measure repeat-rate reduction.",
+const SAMPLE_CLUSTERS = [
+  {
+    code: "CL-101",
+    area: "Ichhawar, Sehore",
+    dept: "Public Health Engineering",
+    issue: "Main distribution sluice valve failure across 5 villages",
+    tickets: "135",
+    repeat: "56%",
+    status: "Verified",
+  },
+  {
+    code: "CL-102",
+    area: "Sirmour, Rewa",
+    dept: "Social Justice",
+    issue: "NPCI Aadhaar-bank mapper rejection delaying old-age pension",
+    tickets: "135",
+    repeat: "58%",
+    status: "Modified",
+  },
+  {
+    code: "CL-103",
+    area: "Kolar, Bhopal",
+    dept: "Energy",
+    issue: "11kV Feeder-3 overload causing nightly voltage tripping",
+    tickets: "135",
+    repeat: "54%",
+    status: "Pending Review",
+  },
 ];
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
+      {/* Minimal Crisp Top Bar (Stripe / Linear style) */}
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F172A] text-white font-bold text-sm">
+            <span className="h-6 w-6 rounded bg-[#0F172A] text-white text-[11px] font-bold flex items-center justify-center">
               JS
             </span>
-            <div>
-              <span className="text-base font-bold text-[#0F172A]">
-                JanSetu AI
-              </span>
-              <span className="hidden sm:inline text-xs text-slate-500 ml-2">
-                Madhya Pradesh Grievance Intelligence
-              </span>
-            </div>
+            <span className="text-sm font-semibold tracking-tight">
+              JanSetu AI
+            </span>
+            <span className="hidden sm:inline-block text-xs text-slate-400 border-l border-slate-200 pl-2.5">
+              Madhya Pradesh · Public Service Management
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="rounded-lg border border-slate-300 hover:bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700"
+              className="text-xs font-medium text-slate-600 hover:text-[#0F172A] px-2.5 py-1.5"
             >
-              Officer Login
+              Officer Sign In
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white px-4 py-2 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] hover:bg-slate-800 text-white px-3.5 py-1.5 text-xs font-medium transition-colors"
             >
-              Open Demo Dashboard
+              Open Workspace
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200 py-16 sm:py-24 px-4 sm:px-6">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1 text-xs font-semibold text-teal-800">
-              <span>Public Service Management · CM Helpline 181 · Demo Mode</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1]">
-              From Grievance Resolution to{" "}
-              <span className="text-[#1E3A8A]">Grievance Prevention</span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              JanSetu AI transforms raw citizen grievance data across Madhya
-              Pradesh into actionable root-cause intelligence—helping line
-              departments stop recurring water, pension, electricity, ration,
-              scholarship, and land-record failures.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white px-6 py-3.5 text-sm font-semibold shadow-sm"
-              >
-                Launch Demo Dashboard (1,560 Records)
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 px-6 py-3.5 text-sm font-semibold"
-              >
-                Role-Based Officer Login
-              </Link>
-            </div>
+      {/* Editorial Hero + Live Operational Table Preview */}
+      <section className="mx-auto max-w-6xl w-full px-4 sm:px-6 pt-16 pb-20 border-b border-slate-200">
+        <div className="max-w-3xl space-y-5">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+            <Lock className="w-3.5 h-3.5 text-[#0D9488]" />
+            <span>CM Helpline 181 Analytics Layer · Synthetic Demo Mode</span>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-4">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-              Problem Statement
-            </div>
-            <p className="text-sm text-slate-700 leading-relaxed">
-              Ticket-by-ticket complaint routing measures how fast individual
-              tickets are closed—not whether citizens stop facing the same
-              problem. Without cluster-level root-cause intelligence, villages
-              and wards repeatedly file the same complaints for months.
-            </p>
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-                <div className="text-2xl font-extrabold text-[#0F172A]">1,560</div>
-                <div className="text-xs text-slate-500">Synthetic Demo Grievances</div>
-              </div>
-              <div className="rounded-xl bg-white border border-slate-200 p-3.5">
-                <div className="text-2xl font-extrabold text-[#0D9488]">10 Depts</div>
-                <div className="text-xs text-slate-500">12 MP Districts Covered</div>
-              </div>
-            </div>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#0F172A] leading-[1.08]">
+            From Grievance Resolution to Grievance Prevention.
+          </h1>
+
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Ticket-level routing only measures how fast complaints are closed.
+            JanSetu AI uncovers recurring service-delivery failures across
+            districts, tracks premature closures, and verifies whether officer
+            interventions actually stop repeat complaints.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-md bg-[#0F172A] hover:bg-slate-800 text-white px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              Launch Demo Dashboard
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-300 hover:border-slate-400 text-slate-700 px-5 py-2.5 text-sm font-medium transition-colors"
+            >
+              Sign In with Officer Role
+            </Link>
+          </div>
+        </div>
+
+        {/* Real Product Table Preview (no generic AI floating boxes) */}
+        <div className="mt-14 rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden">
+          <div className="px-5 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-semibold text-[#0F172A]">
+              Live Root-Cause Queue (Sample from 1,560 Synthetic Records)
+            </span>
+            <span className="text-slate-500 tabular-nums">
+              10 Departments · 12 Districts · DEMO DATA
+            </span>
+          </div>
+          <div className="overflow-x-auto bg-white">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-slate-200 text-slate-500 bg-slate-50/70">
+                <tr>
+                  <th className="py-2.5 px-5 font-medium">Cluster</th>
+                  <th className="py-2.5 px-4 font-medium">Department &amp; Area</th>
+                  <th className="py-2.5 px-4 font-medium">Probable Root Cause</th>
+                  <th className="py-2.5 px-4 font-medium text-right">Tickets</th>
+                  <th className="py-2.5 px-4 font-medium text-right">Repeat</th>
+                  <th className="py-2.5 px-5 font-medium text-right">Officer Review</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {SAMPLE_CLUSTERS.map((row) => (
+                  <tr key={row.code} className="hover:bg-slate-50/60">
+                    <td className="py-3.5 px-5 font-semibold text-[#1E3A8A] tabular-nums">
+                      {row.code}
+                    </td>
+                    <td className="py-3.5 px-4">
+                      <div className="font-medium text-[#0F172A]">{row.dept}</div>
+                      <div className="text-slate-500">{row.area}</div>
+                    </td>
+                    <td className="py-3.5 px-4 text-slate-700 max-w-sm">
+                      {row.issue}
+                    </td>
+                    <td className="py-3.5 px-4 text-right font-semibold tabular-nums">
+                      {row.tickets}
+                    </td>
+                    <td className="py-3.5 px-4 text-right font-semibold text-rose-600 tabular-nums">
+                      {row.repeat}
+                    </td>
+                    <td className="py-3.5 px-5 text-right">
+                      <span className="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                        {row.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* Capabilities */}
-      <section className="py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full space-y-10">
-        <div className="max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A]">
-            Platform Capabilities
+      {/* Hairline 4-Column Workflow Grid (Linear / Vercel style) */}
+      <section className="mx-auto max-w-6xl w-full px-4 sm:px-6 py-16 border-b border-slate-200">
+        <div className="mb-10">
+          <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+            How the Prevention Pipeline Works
           </h2>
-          <p className="text-sm text-slate-600 mt-1">
-            Built for State Administrators, Department Officers, District
-            Officers, and Data Analysts.
+          <p className="text-sm text-slate-500 mt-1">
+            Every analytical step is transparent, auditable, and controlled by department officers.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CAPABILITIES.map((cap) => {
-            const Icon = cap.icon;
-            return (
-              <div
-                key={cap.title}
-                className="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#1E3A8A]">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="text-base font-bold text-[#0F172A]">
-                  {cap.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {cap.desc}
-                </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-slate-200 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
+          {WORKFLOW_STAGES.map((item) => (
+            <div key={item.step} className="p-6 bg-white space-y-2.5">
+              <div className="text-xs font-semibold text-[#2563EB] tabular-nums">
+                {item.step}
               </div>
-            );
-          })}
+              <h3 className="text-sm font-bold text-[#0F172A]">{item.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {item.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* How it Works + Key Benefits */}
-      <section className="bg-white border-t border-b border-slate-200 py-16 px-4 sm:px-6">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div className="space-y-5">
-            <h2 className="text-2xl font-bold text-[#0F172A]">How It Works</h2>
-            <div className="space-y-4">
-              {STEPS.map((s, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white text-xs font-bold">
-                    {i + 1}
-                  </span>
-                  <p className="text-sm text-slate-700 pt-1">{s}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-5">
-            <h2 className="text-2xl font-bold text-[#0F172A]">Key Benefits</h2>
-            <div className="space-y-3">
-              {[
-                "Reduces chronic repeat complaints by fixing systemic bottlenecks",
-                "Highlights unverified/premature ticket closures across blocks",
-                "Provides explainable evidence & alternative hypotheses (no black-box AI)",
-                "Supports Local Demo Mode with zero external paid API keys",
-              ].map((b) => (
-                <div
-                  key={b}
-                  className="flex items-center gap-3 rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 text-sm text-slate-800"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0" />
-                  <span>{b}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Governance & Benefits Split */}
+      <section className="mx-auto max-w-6xl w-full px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="space-y-3">
+          <h3 className="text-base font-bold text-[#0F172A]">
+            Built for Departmental Accountability
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            Designed around role-based views for State Administrators,
+            Department Officers, District Collectors, and Data Analysts.
+          </p>
         </div>
+        <ul className="space-y-2.5 text-sm text-slate-700">
+          {[
+            "Citizen PII masked before analytical processing",
+            "No automated rejection, closure, or punitive action",
+            "Comparable 30-day before/after intervention tracking",
+            "Works standalone in Local Demo Mode or with Supabase + FastAPI",
+          ].map((b) => (
+            <li key={b} className="flex items-center gap-2.5">
+              <Check className="w-4 h-4 text-[#0D9488] shrink-0" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <footer className="py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
+      <footer className="mt-auto border-t border-slate-200 py-6 px-4 sm:px-6 text-center text-xs text-slate-500">
         JanSetu AI · Madhya Pradesh Grievance Root-Cause Intelligence Platform ·
-        Synthetic Demo Environment (Not Official CM Helpline 181 Data)
+        Synthetic Demo Environment
       </footer>
     </div>
   );
