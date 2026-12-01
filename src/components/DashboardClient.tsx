@@ -80,7 +80,7 @@ export function DashboardClient({
   };
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC]">
       <Navbar
         totalTickets={data.metrics.totalTicketsAnalyzed}
         userEmail={userEmail}
@@ -88,36 +88,38 @@ export function DashboardClient({
         onSignOut={handleSignOut}
       />
 
-      <HeroRadar
-        clusters={data.clusters}
-        onInspectCluster={(cluster) => setActiveCluster(cluster)}
-      />
+      <main className="lg:pl-64 flex flex-col min-h-screen">
+        <HeroRadar
+          clusters={data.clusters}
+          onInspectCluster={(cluster) => setActiveCluster(cluster)}
+        />
 
-      <MetricsStrip metrics={data.metrics} />
+        <MetricsStrip metrics={data.metrics} />
 
-      <TrendAlertsSection
-        clusters={data.clusters}
-        onInspectCluster={(cluster) => setActiveCluster(cluster)}
-      />
+        <TrendAlertsSection
+          clusters={data.clusters}
+          onInspectCluster={(cluster) => setActiveCluster(cluster)}
+        />
 
-      <ClusterSection
-        clusters={data.clusters}
-        selectedDistrict={selectedDistrict}
-        onSelectDistrict={setSelectedDistrict}
-        onInspectCluster={(cluster) => setActiveCluster(cluster)}
-      />
+        <ClusterSection
+          clusters={data.clusters}
+          selectedDistrict={selectedDistrict}
+          onSelectDistrict={setSelectedDistrict}
+          onInspectCluster={(cluster) => setActiveCluster(cluster)}
+        />
 
-      <GeospatialMap
-        districts={data.districts}
-        selectedDistrict={selectedDistrict}
-        onSelectDistrict={setSelectedDistrict}
-      />
+        <GeospatialMap
+          districts={data.districts}
+          selectedDistrict={selectedDistrict}
+          onSelectDistrict={setSelectedDistrict}
+        />
 
-      <IntakeSimulator onSubmitted={handleDashboardUpdate} />
+        <IntakeSimulator onSubmitted={handleDashboardUpdate} />
 
-      <AuditSection auditLogs={data.auditLogs} />
+        <AuditSection auditLogs={data.auditLogs} />
 
-      <Footer />
+        <Footer />
+      </main>
 
       <ClusterDrawer
         key={activeCluster?.id ?? "none"}
@@ -131,6 +133,6 @@ export function DashboardClient({
       />
 
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
-    </main>
+    </div>
   );
 }

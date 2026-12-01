@@ -15,37 +15,39 @@ export function AuditSection({ auditLogs }: { auditLogs: AuditLogEntry[] }) {
       : auditLogs.filter((l) => l.actor === filter);
 
   return (
-    <section id="audit" className="bg-[#7A141D] text-white py-20 px-4 sm:px-6">
-      <div className="mx-auto max-w-7xl space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <section
+      id="audit"
+      className="bg-white py-16 px-4 sm:px-8 border-b border-slate-200"
+    >
+      <div className="mx-auto max-w-7xl space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-[#F5C518] mb-1.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
               Compliance &amp; Traceability
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
               Governance Audit Log
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-white/15 px-3.5 py-1.5">
-              <Lock className="w-3.5 h-3.5 text-[#F5C518]" />
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 font-medium">
+              <Lock className="w-3.5 h-3.5 text-[#2563EB]" />
               PII Redacted Pre-AI
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-white/15 px-3.5 py-1.5">
-              <UserCheck className="w-3.5 h-3.5 text-[#F5C518]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 font-medium">
+              <UserCheck className="w-3.5 h-3.5 text-[#2563EB]" />
               Officer Sign-Off Required
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-white/15 px-3.5 py-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#F5C518]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 border border-slate-200 px-3 py-1.5 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#2563EB]" />
               Advisory Only
             </span>
           </div>
         </div>
 
-        {/* Filterable Audit Feed */}
-        <div className="rounded-3xl bg-[#141210] border border-white/15 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 mb-5">
+        <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-4">
             <div className="flex flex-wrap gap-2">
               {(
                 [
@@ -60,43 +62,43 @@ export function AuditSection({ auditLogs }: { auditLogs: AuditLogEntry[] }) {
                   onClick={() => setFilter(tab.id)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
                     filter === tab.id
-                      ? "bg-[#F5C518] text-[#141210]"
-                      : "bg-white/10 text-white/75 hover:text-white"
+                      ? "bg-[#0F172A] text-white"
+                      : "bg-white border border-slate-200 text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
-            <span className="text-xs text-white/55">
+            <span className="text-xs text-slate-500">
               {visibleLogs.length} event(s)
             </span>
           </div>
 
-          <div className="divide-y divide-white/10 max-h-[380px] overflow-y-auto pr-1">
+          <div className="divide-y divide-slate-200 max-h-[360px] overflow-y-auto pr-1">
             {visibleLogs.slice(0, 15).map((log) => (
               <div
                 key={log.id}
-                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#F5C518] text-[#141210] px-2.5 py-0.5 text-[10px] font-bold">
+                    <span className="rounded-md bg-blue-50 text-[#1E3A8A] border border-blue-200 px-2 py-0.5 text-[10px] font-bold">
                       {log.actor}
                     </span>
-                    <span className="text-xs font-bold text-white">
+                    <span className="text-xs font-bold text-[#0F172A]">
                       {log.action}
                     </span>
-                    <span className="text-xs text-white/55">
+                    <span className="text-xs text-slate-500">
                       · {log.targetId}
                     </span>
                   </div>
-                  <p className="text-xs text-white/80">{log.details}</p>
-                  <p className="text-[11px] text-white/50">
+                  <p className="text-xs text-slate-700">{log.details}</p>
+                  <p className="text-[11px] text-slate-500">
                     {log.guardrailNote}
                   </p>
                 </div>
-                <div className="text-xs text-white/45 shrink-0">
+                <div className="text-xs text-slate-400 shrink-0">
                   {new Date(log.timestamp).toLocaleTimeString("en-IN", {
                     hour: "2-digit",
                     minute: "2-digit",

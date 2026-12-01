@@ -15,34 +15,37 @@ export function GeospatialMap({
   onSelectDistrict,
 }: GeospatialMapProps) {
   return (
-    <section id="hotspots" className="bg-[#141210] text-white py-20 px-4 sm:px-6">
+    <section
+      id="hotspots"
+      className="bg-[#0F172A] text-white py-16 px-4 sm:px-8 border-b border-slate-800"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-sm font-semibold text-[#F5C518] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-300 mb-1">
               District-Wise Complaint Hotspots
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Where Repeat Complaints Happen Most
             </h2>
           </div>
-          <p className="max-w-md text-sm text-white/65">
+          <p className="max-w-md text-sm text-slate-400">
             Click any district node or row to filter root-cause clusters and
             compare repeat-complaint velocity.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Clean MP Schematic Map */}
+          {/* Left: MP Schematic Map */}
           <div className="lg:col-span-6 relative">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium text-white/55">
-                5-District Shadow Pilot · MP
+              <span className="text-xs font-medium text-slate-400">
+                5-District Shadow Pilot · Madhya Pradesh
               </span>
               {selectedDistrict !== "ALL" && (
                 <button
                   onClick={() => onSelectDistrict("ALL")}
-                  className="text-xs font-semibold text-[#F5C518] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-blue-300 hover:underline cursor-pointer"
                 >
                   Reset Filter
                 </button>
@@ -51,15 +54,15 @@ export function GeospatialMap({
 
             <svg
               viewBox="0 0 540 340"
-              className="w-full h-auto max-h-[360px]"
+              className="w-full h-auto max-h-[340px]"
               role="img"
               aria-label="Madhya Pradesh 5-District Grievance Hotspot Map"
             >
               <path
                 d="M140,70 L215,35 L285,55 L320,95 L435,115 L485,155 L445,215 L395,260 L325,275 L250,265 L180,295 L95,275 L65,215 L105,155 Z"
-                fill="#221C18"
-                stroke="#7A141D"
-                strokeWidth="2.5"
+                fill="#1E293B"
+                stroke="#3B82F6"
+                strokeWidth="2"
               />
               <line
                 x1="60"
@@ -83,10 +86,10 @@ export function GeospatialMap({
                 const radius = Math.max(14, Math.min(28, d.repeatRate * 0.42));
                 const fill =
                   d.repeatRate >= 50
-                    ? "#DC2626"
+                    ? "#E11D48"
                     : d.repeatRate >= 40
                     ? "#D97706"
-                    : "#F5C518";
+                    : "#2563EB";
 
                 return (
                   <g
@@ -101,13 +104,13 @@ export function GeospatialMap({
                       cy={d.coordinates.y}
                       r={radius + 9}
                       fill={fill}
-                      opacity={isSelected ? 0.35 : 0.16}
+                      opacity={isSelected ? 0.35 : 0.18}
                     />
                     <circle
                       cx={d.coordinates.x}
                       cy={d.coordinates.y}
                       r={radius}
-                      fill={isSelected ? "#F5C518" : fill}
+                      fill={isSelected ? "#60A5FA" : fill}
                       stroke="#FFFFFF"
                       strokeWidth={isSelected ? 3 : 1.5}
                     />
@@ -116,7 +119,7 @@ export function GeospatialMap({
                       y={d.coordinates.y + 4}
                       textAnchor="middle"
                       className="text-[11px] font-bold"
-                      fill={isSelected || fill === "#F5C518" ? "#141210" : "#FFFFFF"}
+                      fill={isSelected ? "#0F172A" : "#FFFFFF"}
                     >
                       {d.repeatRate}%
                     </text>
@@ -135,7 +138,7 @@ export function GeospatialMap({
             </svg>
           </div>
 
-          {/* Right: Clean Borderless District Comparison Rows */}
+          {/* Right: Clean District Comparison Rows */}
           <div className="lg:col-span-6 divide-y divide-white/10 border-t border-b border-white/10">
             {districts.map((d) => {
               const active = selectedDistrict === d.district;
@@ -150,17 +153,17 @@ export function GeospatialMap({
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-lg font-bold ${
-                          active ? "text-[#F5C518]" : "text-white"
+                        className={`text-base font-bold ${
+                          active ? "text-blue-300" : "text-white"
                         }`}
                       >
                         {d.district}
                       </span>
-                      <span className="text-xs text-white/50">
+                      <span className="text-xs text-slate-400">
                         · {d.topDepartment}
                       </span>
                     </div>
-                    <div className="text-xs text-white/60 mt-0.5">
+                    <div className="text-xs text-slate-400 mt-0.5">
                       {d.totalTickets} tickets · {d.activeClusters} active clusters ·{" "}
                       {d.prematureClosureRate}% premature closures
                     </div>
@@ -170,15 +173,15 @@ export function GeospatialMap({
                     <div className="w-24 hidden sm:block">
                       <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#F5C518]"
+                          className="h-full rounded-full bg-[#3B82F6]"
                           style={{ width: `${d.repeatRate}%` }}
                         />
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-[#F5C518] w-14 text-right">
+                    <span className="text-sm font-bold text-blue-300 w-12 text-right">
                       {d.repeatRate}%
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-white/50" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-400" />
                   </div>
                 </button>
               );

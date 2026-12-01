@@ -1,15 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, LogIn, LogOut, UserCheck } from "lucide-react";
+import {
+  LayoutDashboard,
+  TrendingUp,
+  Layers,
+  MapPin,
+  FilePlus2,
+  ShieldCheck,
+  LogIn,
+  LogOut,
+  UserCheck,
+  Menu,
+  X,
+} from "lucide-react";
 
 const NAV_ITEMS = [
-  { id: "overview", label: "Overview" },
-  { id: "alerts", label: "Alerts & Impact" },
-  { id: "clusters", label: "Root Causes" },
-  { id: "hotspots", label: "Districts" },
-  { id: "intake", label: "Live Test" },
-  { id: "audit", label: "Governance" },
+  { id: "overview", label: "Overview & Queue", icon: LayoutDashboard },
+  { id: "alerts", label: "Alerts & Trends", icon: TrendingUp },
+  { id: "clusters", label: "Root-Cause Clusters", icon: Layers },
+  { id: "hotspots", label: "District Hotspots", icon: MapPin },
+  { id: "intake", label: "Intake & Bulk CSV", icon: FilePlus2 },
+  { id: "audit", label: "Governance Audit", icon: ShieldCheck },
 ];
 
 interface NavbarProps {
@@ -20,90 +32,144 @@ interface NavbarProps {
 }
 
 export function Navbar({
+  totalTickets,
   userEmail,
   onOpenAuth,
   onSignOut,
 }: NavbarProps) {
   const [active, setActive] = useState("overview");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  return (
-    <header className="sticky top-0 z-50 bg-[#681219]/95 backdrop-blur-md border-b border-white/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Brand */}
+  const navContent = (
+    <div className="flex flex-col h-full justify-between p-5 bg-[#0F172A] text-white">
+      <div className="space-y-8">
+        {/* Top-Left Brand */}
         <a
           href="#overview"
-          onClick={() => setActive("overview")}
-          className="flex items-center gap-3 shrink-0"
+          onClick={() => {
+            setActive("overview");
+            setMobileOpen(false);
+          }}
+          className="flex items-center gap-3 px-1"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5C518] text-[#141210] font-extrabold text-lg">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB] text-white font-extrabold text-base shadow-sm">
             181
           </span>
           <div className="leading-tight">
-            <div className="text-white text-xl font-extrabold tracking-tight">
-              JanSetu
+            <div className="text-lg font-bold tracking-tight text-white">
+              JanSetu 181
             </div>
-            <div className="text-[11px] text-white/70 font-medium">
-              CM Helpline Intelligence
+            <div className="text-[11px] text-slate-400">
+              MP Officer Portal
             </div>
           </div>
         </a>
 
-        {/* Clean Center Nav */}
-        <nav className="hidden lg:flex items-center gap-1 rounded-full bg-black/20 p-1 border border-white/10">
+        {/* Vertical Navigation */}
+        <nav className="space-y-1">
+          <div className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Analytics Workspace
+          </div>
           {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
             const isActive = active === item.id;
             return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                onClick={() => setActive(item.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                onClick={() => {
+                  setActive(item.id);
+                  setMobileOpen(false);
+                }}
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#F5C518] text-[#141210] font-semibold"
-                    : "text-white/80 hover:text-white"
+                    ? "bg-[#2563EB] text-white shadow-sm"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                {item.label}
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{item.label}</span>
               </a>
             );
           })}
         </nav>
-
-        {/* Right Status + Auth + CTA */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {userEmail ? (
-            <div className="flex items-center gap-2">
-              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/90">
-                <UserCheck className="w-3.5 h-3.5 text-[#F5C518]" />
-                <span className="max-w-[140px] truncate">{userEmail}</span>
-              </span>
-              <button
-                onClick={onSignOut}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 hover:border-white text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Sign Out</span>
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={onOpenAuth}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 hover:border-white text-white px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              <LogIn className="w-3.5 h-3.5 text-[#F5C518]" />
-              <span>Officer Login</span>
-            </button>
-          )}
-          <a
-            href="#intake"
-            onClick={() => setActive("intake")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F5C518] hover:bg-[#ffd43b] text-[#141210] px-4 py-2 text-xs font-bold transition-colors"
-          >
-            Check Complaint
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
       </div>
-    </header>
+
+      {/* Bottom Officer Account & Status */}
+      <div className="space-y-3 pt-4 border-t border-white/10">
+        <div className="px-3 py-2 rounded-xl bg-white/5 text-xs text-slate-300 flex items-center justify-between">
+          <span>Active Complaints</span>
+          <span className="font-bold text-white">{totalTickets}</span>
+        </div>
+
+        {userEmail ? (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-300">
+              <UserCheck className="w-4 h-4 shrink-0" />
+              <span className="truncate">{userEmail}</span>
+            </div>
+            <button
+              onClick={onSignOut}
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-white/15 hover:bg-white/10 text-slate-200 py-2 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              Sign Out
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => {
+              onOpenAuth();
+              setMobileOpen(false);
+            }}
+            className="w-full flex items-center justify-center gap-2 rounded-xl bg-white text-[#0F172A] hover:bg-slate-100 py-2.5 text-xs font-bold transition-colors cursor-pointer"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            Officer Sign In
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop Fixed Left Sidebar */}
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col border-r border-slate-800">
+        {navContent}
+      </aside>
+
+      {/* Mobile Top Header */}
+      <header className="lg:hidden sticky top-0 z-40 bg-[#0F172A] text-white px-4 h-14 flex items-center justify-between border-b border-white/10">
+        <a href="#overview" className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white font-extrabold text-sm">
+            181
+          </span>
+          <span className="font-bold text-base">JanSetu 181</span>
+        </a>
+        <button
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label="Toggle navigation"
+          className="p-2 rounded-lg hover:bg-white/10"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </header>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="lg:hidden fixed inset-0 z-50 bg-black/50"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-64 h-full"
+          >
+            {navContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

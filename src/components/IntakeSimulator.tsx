@@ -228,27 +228,27 @@ export function IntakeSimulator({ onSubmitted }: IntakeSimulatorProps) {
   return (
     <section
       id="intake"
-      className="bg-[#F5F0E8] py-20 px-4 sm:px-6 border-b border-black/10"
+      className="bg-[#F8FAFC] py-16 px-4 sm:px-8 border-b border-slate-200"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-sm font-semibold text-[#7A141D] mb-1.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] mb-1">
               Live Grievance Ingestion &amp; Clustering
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#141210]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
               Analyze Single Complaint or Bulk CSV Export
             </h2>
           </div>
 
-          <div className="inline-flex rounded-full bg-white p-1 border border-black/10 self-start">
+          <div className="inline-flex rounded-xl bg-white p-1 border border-slate-200 self-start">
             <button
               type="button"
               onClick={() => setTab("single")}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 tab === "single"
-                  ? "bg-[#7A141D] text-white"
-                  : "text-black/70 hover:text-black"
+                  ? "bg-[#0F172A] text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Single / Voice
@@ -256,10 +256,10 @@ export function IntakeSimulator({ onSubmitted }: IntakeSimulatorProps) {
             <button
               type="button"
               onClick={() => setTab("batch")}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 tab === "batch"
-                  ? "bg-[#7A141D] text-white"
-                  : "text-black/70 hover:text-black"
+                  ? "bg-[#0F172A] text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Bulk CSV Import
@@ -373,10 +373,10 @@ export function IntakeSimulator({ onSubmitted }: IntakeSimulatorProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#7A141D] hover:bg-[#5E0F16] text-white py-3.5 px-6 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white py-3.5 px-6 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60"
               >
                 {loading ? "Analyzing & Redacting PII..." : "Analyze & Link to Root Cause"}
-                <Send className="w-4 h-4 text-[#F5C518]" />
+                <Send className="w-4 h-4 text-white" />
               </button>
             </form>
           ) : (
@@ -429,7 +429,7 @@ export function IntakeSimulator({ onSubmitted }: IntakeSimulatorProps) {
           )}
 
           {/* Right Live Output */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#141210] text-white p-6 border border-white/10 flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-2xl bg-[#0F172A] text-white p-6 border border-slate-800 flex flex-col justify-between">
             {batchResult ? (
               <div className="space-y-5 my-auto">
                 <div className="inline-flex items-center gap-2 text-sm font-bold text-[#F5C518]">
@@ -529,8 +529,8 @@ export function IntakeSimulator({ onSubmitted }: IntakeSimulatorProps) {
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#7A141D] p-4 space-y-2">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5C518]">
+                <div className="rounded-2xl bg-[#1E3A8A] p-4 space-y-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-200">
                     <Sparkles className="w-3.5 h-3.5" />
                     Why It Linked &amp; Recommended Fix
                   </div>

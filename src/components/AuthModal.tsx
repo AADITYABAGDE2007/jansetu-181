@@ -80,11 +80,11 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-3xl bg-[#FAF7F2] text-[#141210] p-7 shadow-2xl border border-black/10 space-y-5"
+        className="w-full max-w-md rounded-2xl bg-white text-[#0F172A] p-7 shadow-2xl border border-slate-200 space-y-5"
       >
         <div className="flex items-start justify-between">
           <div>
-            <div className="text-xs font-semibold text-[#7A141D]">
+            <div className="text-xs font-semibold text-[#2563EB]">
               Department Officer Access
             </div>
             <h3 className="text-2xl font-bold mt-0.5">
@@ -94,14 +94,14 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
           <button
             onClick={onClose}
             aria-label="Close sign in dialog"
-            className="h-9 w-9 rounded-full border border-black/15 flex items-center justify-center hover:bg-black/5 cursor-pointer"
+            className="h-9 w-9 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mode Switch Tabs */}
-        <div className="grid grid-cols-2 rounded-full bg-black/5 p-1">
+        <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => {
@@ -109,10 +109,10 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               setError(null);
               setMessage(null);
             }}
-            className={`py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+            className={`py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               mode === "signin"
-                ? "bg-[#7A141D] text-white"
-                : "text-black/65 hover:text-black"
+                ? "bg-[#0F172A] text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             Sign In
@@ -124,10 +124,10 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
               setError(null);
               setMessage(null);
             }}
-            className={`py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+            className={`py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
               mode === "signup"
-                ? "bg-[#7A141D] text-white"
-                : "text-black/65 hover:text-black"
+                ? "bg-[#0F172A] text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             Register
@@ -198,7 +198,7 @@ export function AuthModal({ open, onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-[#7A141D] hover:bg-[#5E0F16] text-white py-3 text-sm font-bold transition-colors cursor-pointer disabled:opacity-60"
+            className="w-full rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white py-3 text-sm font-bold transition-colors cursor-pointer disabled:opacity-60"
           >
             {loading
               ? "Please wait..."

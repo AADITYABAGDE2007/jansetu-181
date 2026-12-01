@@ -68,15 +68,15 @@ export function ClusterDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="h-full w-full max-w-2xl overflow-y-auto bg-[#FAF7F2] text-[#141210] p-6 sm:p-8 shadow-2xl"
+        className="h-full w-full max-w-2xl overflow-y-auto bg-[#F8FAFC] text-[#0F172A] p-6 sm:p-8 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <div className="text-xs font-semibold text-[#7A141D]">
+            <div className="text-xs font-semibold text-[#2563EB]">
               Cluster #{cluster.indexCode} · {cluster.district} · {cluster.blockWard}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#141210] leading-tight mt-1">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A] leading-tight mt-1">
               {cluster.title}
             </h3>
           </div>
@@ -179,8 +179,8 @@ export function ClusterDrawer({
           })()}
 
           {/* Recommended Preventive Interventions */}
-          <div className="rounded-2xl bg-[#141210] text-white p-4 space-y-3">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5C518]">
+          <div className="rounded-2xl bg-[#0F172A] text-white p-4 space-y-3">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-300">
               <Wrench className="w-3.5 h-3.5" />
               <span>Recommended Preventive Interventions</span>
             </div>
