@@ -31,10 +31,9 @@ export function HeroRadar({ clusters, onInspectCluster }: HeroRadarProps) {
             </h1>
 
             <p className="max-w-xl text-base sm:text-lg text-white/80 leading-relaxed">
-              An analytics &amp; preventive intelligence layer that turns thousands of
-              isolated <strong className="text-white">Hindi, English &amp; Hinglish</strong>{" "}
-              grievances into clear root-cause clusters, flags premature closures,
-              and guides department officers to permanent fixes.
+              <strong className="text-white">{clusters.length} active root-cause clusters</strong>{" "}
+              detected across 5 MP districts. Inspect linked citizen tickets,
+              approve preventive field interventions, and close repeat loops.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -42,14 +41,14 @@ export function HeroRadar({ clusters, onInspectCluster }: HeroRadarProps) {
                 href="#clusters"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F5C518] hover:bg-[#ffd43b] text-[#141210] px-6 py-3.5 text-sm font-bold transition-colors"
               >
-                Explore Root Causes
+                Review Active Clusters
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href="#intake"
                 className="inline-flex items-center gap-2 rounded-full border border-white/30 hover:border-white text-white px-6 py-3.5 text-sm font-semibold transition-colors"
               >
-                Analyze Complaints
+                Log or Import Complaints
               </a>
             </div>
           </div>

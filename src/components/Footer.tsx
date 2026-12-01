@@ -17,9 +17,8 @@ export function Footer() {
               Fewer Repeat Complaints. Faster Ground-Level Fixes.
             </h2>
             <p className="text-base text-white/70 leading-relaxed">
-              Turning citizen feedback in Hindi and English into clear,
-              actionable root-cause insights for department officers across
-              Madhya Pradesh.
+              Department-level root-cause tracking, field intervention approval,
+              and repeat-complaint monitoring across Madhya Pradesh.
             </p>
           </div>
 
@@ -50,8 +49,8 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
-              Built to help departments spot recurring civic issues early,
-              prevent incomplete ticket closures, and track real solutions.
+              Operational command center for MP Public Service Management &amp;
+              CM Helpline 181 field interventions.
             </p>
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#F5C518]">
               <ShieldCheck className="w-4 h-4" />
