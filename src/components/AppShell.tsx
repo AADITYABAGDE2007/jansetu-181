@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -56,8 +56,22 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, loginAsRole, logout } = useDemoSession();
+  const { user, ready, loginAsRole, logout } = useDemoSession();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (ready && !user) {
+      router.replace("/login");
+    }
+  }, [ready, user, router]);
+
+  if (!ready || !user) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-sm text-slate-500">
+        Verifying officer session...
+      </div>
+    );
+  }
 
   const sidebarBody = (
     <div className="flex flex-col h-full bg-[#0F172A] text-white">

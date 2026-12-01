@@ -7,6 +7,32 @@ import { AppShell } from "@/components/AppShell";
 export default function IntegrationsPage() {
   const [syncSchedule, setSyncSchedule] = useState("Daily at 02:00 IST");
   const [saved, setSaved] = useState(false);
+  const [webhookMsg, setWebhookMsg] = useState<string | null>(null);
+  const [testing, setTesting] = useState(false);
+
+  const simulateWebhook = async () => {
+    setTesting(true);
+    setWebhookMsg(null);
+    const res = await fetch("/api/integrations/cm181/webhook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        description:
+          "Water supply has not been available in our village for five days. Citizen Ramesh phone 9826012345.",
+        department: "Public Health Engineering",
+        district: "Sehore",
+        block: "Ichhawar",
+        category: "Drinking Water Supply",
+      }),
+    });
+    const d = await res.json();
+    if (d.batch) {
+      setWebhookMsg(
+        `Webhook ingested 181 ticket (${d.batch.validRows} valid, ${d.batch.duplicateRows} matched to repeat cluster, PII masked).`
+      );
+    }
+    setTesting(false);
+  };
 
   return (
     <AppShell
@@ -84,6 +110,7 @@ export default function IntegrationsPage() {
               Available Platform REST APIs
             </h3>
             <div className="space-y-2 text-xs text-slate-700 font-mono bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>POST /api/integrations/cm181/webhook</div>
               <div>POST /api/grievances/import</div>
               <div>GET /api/grievances</div>
               <div>GET /api/grievances/[id]</div>
@@ -95,6 +122,20 @@ export default function IntegrationsPage() {
               <div>PATCH /api/actions/[id]</div>
               <div>GET /api/analytics/overview</div>
               <div>GET /api/analytics/prevention-impact</div>
+            </div>
+            <div className="pt-2 space-y-2">
+              <button
+                onClick={simulateWebhook}
+                disabled={testing}
+                className="rounded-lg bg-[#2563EB] hover:bg-blue-700 text-white px-4 py-2 text-xs font-semibold cursor-pointer disabled:opacity-50"
+              >
+                {testing ? "Sending 181 Ticket..." : "Simulate Live 181 Webhook Push"}
+              </button>
+              {webhookMsg && (
+                <div className="text-xs text-emerald-700 font-medium">
+                  {webhookMsg}
+                </div>
+              )}
             </div>
           </div>
         </div>
