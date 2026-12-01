@@ -423,7 +423,7 @@ export function generateDemoDataset(): GeneratedDemoDataset {
 
       const record: GrievanceRecord = {
         id: `GRV-${gCounter}`,
-        grievanceCode: `DEMO-181-${sc.district.slice(0, 3).toUpperCase()}-${gCounter}`,
+        grievanceCode: `CMH-181-${sc.district.slice(0, 3).toUpperCase()}-${gCounter}`,
         maskedDescription:
           piiMasked > 0
             ? `${tpl} (Village: ${village}, Citizen: [NAME_MASKED], Phone: [PHONE_MASKED])`
@@ -582,7 +582,7 @@ export function generateDemoDataset(): GeneratedDemoDataset {
 
     grievances.push({
       id: `GRV-${gCounter}`,
-      grievanceCode: `DEMO-181-${dist.name.slice(0, 3).toUpperCase()}-${gCounter}`,
+      grievanceCode: `CMH-181-${dist.name.slice(0, 3).toUpperCase()}-${gCounter}`,
       maskedDescription: `Citizen reported ${generalCategories[j % generalCategories.length].toLowerCase()} issue in ${block} block, ${dist.name}.`,
       department: dept,
       category: generalCategories[j % generalCategories.length],

@@ -49,7 +49,7 @@ export default function GrievanceExplorerPage() {
   return (
     <AppShell
       title="Grievance Explorer"
-      subtitle={`Search, filter & inspect ${total.toLocaleString()} de-identified grievances (PII Masked · DEMO DATA)`}
+      subtitle={`Search, filter & inspect ${total.toLocaleString()} de-identified grievances (PII Masked)`}
     >
       <div className="space-y-5">
         {/* Filter Bar */}

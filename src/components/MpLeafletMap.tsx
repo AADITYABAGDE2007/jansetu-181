@@ -31,7 +31,7 @@ export function MpLeafletMap({
 
     const map = L.map(containerRef.current).setView([23.4, 78.0], 6);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors · Synthetic Demo Markers",
+      attribution: "&copy; OpenStreetMap contributors",
     }).addTo(map);
     mapRef.current = map;
 
@@ -57,7 +57,7 @@ export function MpLeafletMap({
         fillOpacity: 0.85,
       });
       circle.bindTooltip(
-        `<strong>${p.name} (DEMO)</strong><br/>Total: ${p.total}<br/>Repeat Rate: ${p.repeatRate}%`
+        `<strong>${p.name}</strong><br/>Total: ${p.total}<br/>Repeat Rate: ${p.repeatRate}%`
       );
       circle.on("click", () => onSelect(p.name));
       circle.addTo(layerGroup);

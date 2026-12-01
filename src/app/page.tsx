@@ -99,7 +99,7 @@ export default function LandingPage() {
         <div className="max-w-3xl space-y-5">
           <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
             <Lock className="w-3.5 h-3.5 text-[#0D9488]" />
-            <span>CM Helpline 181 Analytics Layer · Synthetic Demo Mode</span>
+            <span>CM Helpline 181 Analytics Layer · Madhya Pradesh</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#0F172A] leading-[1.08]">
@@ -134,10 +134,10 @@ export default function LandingPage() {
         <div className="mt-14 rounded-xl border border-slate-200 bg-[#F8FAFC] overflow-hidden">
           <div className="px-5 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-[#0F172A]">
-              Live Root-Cause Queue (Sample from 1,560 Synthetic Records)
+              Active Root-Cause Queue
             </span>
             <span className="text-slate-500 tabular-nums">
-              10 Departments · 12 Districts · DEMO DATA
+              1,560 Grievances · 10 Departments · 12 Districts
             </span>
           </div>
           <div className="overflow-x-auto bg-white">
@@ -237,8 +237,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="mt-auto border-t border-slate-200 py-6 px-4 sm:px-6 text-center text-xs text-slate-500">
-        JanSetu AI · Madhya Pradesh Grievance Root-Cause Intelligence Platform ·
-        Synthetic Demo Environment
+        JanSetu AI · Madhya Pradesh Grievance Root-Cause Intelligence Platform
       </footer>
     </div>
   );

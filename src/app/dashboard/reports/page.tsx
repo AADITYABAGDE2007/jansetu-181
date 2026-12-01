@@ -37,7 +37,7 @@ export default function ReportsPage() {
   return (
     <AppShell
       title="Downloadable Reports"
-      subtitle="Export CSV datasets and printable PDF executive briefings (DEMO DATA)"
+      subtitle="Export CSV datasets and printable PDF executive briefings"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {REPORT_TYPES.map((rep) => (

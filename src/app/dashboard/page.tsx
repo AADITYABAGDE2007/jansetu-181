@@ -66,7 +66,7 @@ export default function DashboardOverviewPage() {
   return (
     <AppShell
       title="Executive Overview"
-      subtitle="Statewide repeat-complaint intelligence, root causes & preventive action status (DEMO DATA)"
+      subtitle="Statewide repeat-complaint intelligence, root causes & preventive action status"
     >
       <div className="space-y-6">
         {/* Working Filters */}

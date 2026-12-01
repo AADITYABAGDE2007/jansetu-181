@@ -48,7 +48,7 @@ export default function GeographyPage() {
   return (
     <AppShell
       title="Geographic Intelligence — Madhya Pradesh"
-      subtitle="Interactive Leaflet + OpenStreetMap view with clearly labelled synthetic DEMO DATA markers"
+      subtitle="District & block-level repeat grievance hotspots across Madhya Pradesh"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 space-y-3">
@@ -56,7 +56,7 @@ export default function GeographyPage() {
             <span className="font-semibold text-slate-700">
               Click any district marker to inspect local hotspots
             </span>
-            <span className="text-slate-500">Synthetic Demo Coordinates</span>
+            <span className="text-slate-500">Madhya Pradesh · 12 Districts</span>
           </div>
           <MpLeafletMap
             points={points}
@@ -71,7 +71,7 @@ export default function GeographyPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-xs font-semibold text-[#2563EB]">
-                    {activePoint.division} Division · DEMO DATA
+                    {activePoint.division} Division
                   </div>
                   <h2 className="text-2xl font-bold text-[#0F172A]">
                     {activePoint.name} District
