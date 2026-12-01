@@ -37,6 +37,14 @@ describe("similarity-engine", () => {
     expect(paired.reasons.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("matches Hindi Devanagari water complaint with English water complaint via bilingual bridge", () => {
+    const cosine = computeTfIdfCosine(
+      "गाँव में पानी नहीं आ रहा",
+      "Water not available in village"
+    );
+    expect(cosine).toBeGreaterThanOrEqual(0.5);
+  });
+
   it("classifies similarity bands using configurable thresholds", () => {
     const thresholds = { veryHigh: 0.9, high: 0.75, possible: 0.6 };
     expect(classifySimilarityBand(0.93, thresholds)).toBe("Very High (0.90–1.00)");

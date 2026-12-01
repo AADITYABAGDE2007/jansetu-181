@@ -7,7 +7,7 @@ import { RootCauseFinding } from "@/lib/domain-types";
 import { useDemoSession } from "@/lib/auth-context";
 
 export default function RootCausesPage() {
-  const { user } = useDemoSession();
+  const { user, accessToken } = useDemoSession();
   const [items, setItems] = useState<RootCauseFinding[]>([]);
   const [selected, setSelected] = useState<RootCauseFinding | null>(null);
   const [notes, setNotes] = useState("");
@@ -31,9 +31,11 @@ export default function RootCausesPage() {
   ) => {
     if (!selected) return;
     setSaving(true);
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
     const res = await fetch(`/api/root-causes/${selected.id}/verify`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         status,
         officerNotes: notes,

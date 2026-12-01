@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Upload, FileSpreadsheet, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Upload, FileSpreadsheet, AlertTriangle, CheckCircle2, Mic, MicOff, Send } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { ImportBatchRecord } from "@/lib/domain-types";
+import { ImportBatchRecord, MP_DEPARTMENTS, MP_DISTRICTS } from "@/lib/domain-types";
 import { useDemoSession } from "@/lib/auth-context";
 
 interface ParsedPreviewRow {
@@ -26,6 +26,74 @@ export default function DataImportPage() {
   const [batches, setBatches] = useState<ImportBatchRecord[]>([]);
   const [lastBatch, setLastBatch] = useState<ImportBatchRecord | null>(null);
   const [importing, setImporting] = useState(false);
+
+  // Consented Single / Voice Intake state
+  const [mode, setMode] = useState<"csv" | "voice">("csv");
+  const [singleText, setSingleText] = useState(
+    "गाँव में पिछले 7 दिनों से नल जल योजना का पानी नहीं आ रहा है। मेरा फोन 9826012345 है।"
+  );
+  const [singleDept, setSingleDept] = useState<string>(MP_DEPARTMENTS[0]);
+  const [singleDist, setSingleDist] = useState<string>("Sehore");
+  const [voiceConsent, setVoiceConsent] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [voiceStatus, setVoiceStatus] = useState<string | null>(null);
+
+  const handleVoiceDictate = () => {
+    if (!voiceConsent) return;
+    const SpeechRec =
+      (window as unknown as { SpeechRecognition?: new () => unknown; webkitSpeechRecognition?: new () => unknown }).SpeechRecognition ||
+      (window as unknown as { webkitSpeechRecognition?: new () => unknown }).webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setVoiceStatus("Speech-to-text requires Chrome or Edge browser.");
+      return;
+    }
+    const rec = new SpeechRec() as {
+      lang: string;
+      interimResults: boolean;
+      onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void;
+      onerror: () => void;
+      onend: () => void;
+      start: () => void;
+    };
+    rec.lang = "hi-IN";
+    rec.interimResults = false;
+    setListening(true);
+    setVoiceStatus(null);
+    rec.onresult = (ev) => {
+      const t = ev.results[0]?.[0]?.transcript;
+      if (t) setSingleText((prev) => (prev ? `${prev} ${t}` : t));
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
+  };
+
+  const handleSingleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setImporting(true);
+    const res = await fetch("/api/grievances/import", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fileName: voiceConsent ? "consented_voice_intake" : "single_text_intake",
+        uploadedBy: user?.name ?? "Data Analyst",
+        rows: [
+          {
+            description: singleText,
+            department: singleDept,
+            district: singleDist,
+            submissionDate: new Date().toISOString(),
+          },
+        ],
+      }),
+    });
+    const d = await res.json();
+    if (d.batch) {
+      setLastBatch(d.batch);
+      setBatches((prev) => [d.batch, ...prev]);
+    }
+    setImporting(false);
+  };
 
   useEffect(() => {
     fetch("/api/grievances/import")
@@ -143,6 +211,96 @@ export default function DataImportPage() {
       subtitle="Flexible column mapping, validation, duplicate detection & explicit error reporting (never silently discards rows)"
     >
       <div className="space-y-6">
+        <div className="inline-flex rounded-lg bg-white border border-slate-200 p-1">
+          <button
+            type="button"
+            onClick={() => setMode("csv")}
+            className={`px-4 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
+              mode === "csv" ? "bg-[#0F172A] text-white" : "text-slate-600"
+            }`}
+          >
+            Staged CSV Upload
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("voice")}
+            className={`px-4 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
+              mode === "voice" ? "bg-[#0F172A] text-white" : "text-slate-600"
+            }`}
+          >
+            Live Complaint / Consented Voice (HI/EN)
+          </button>
+        </div>
+
+        {mode === "voice" ? (
+          <form
+            onSubmit={handleSingleSubmit}
+            className="rounded-xl bg-white border border-slate-200 p-6 space-y-4"
+          >
+            <div className="text-sm font-bold text-[#0F172A]">
+              Bilingual Complaint Intake (Hindi / Hinglish / English)
+            </div>
+            <textarea
+              rows={3}
+              required
+              value={singleText}
+              onChange={(e) => setSingleText(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 p-3 text-sm"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <select
+                value={singleDept}
+                onChange={(e) => setSingleDept(e.target.value)}
+                className="rounded-lg border border-slate-300 px-3 py-2"
+              >
+                {MP_DEPARTMENTS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={singleDist}
+                onChange={(e) => setSingleDist(e.target.value)}
+                className="rounded-lg border border-slate-300 px-3 py-2"
+              >
+                {MP_DISTRICTS.map((d) => (
+                  <option key={d.name} value={d.name}>
+                    {d.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={voiceConsent}
+                  onChange={(e) => setVoiceConsent(e.target.checked)}
+                />
+                <span>Explicit citizen consent obtained for speech-to-text</span>
+              </label>
+              <button
+                type="button"
+                disabled={!voiceConsent || listening}
+                onClick={handleVoiceDictate}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] disabled:opacity-40 text-white px-3 py-1.5 font-semibold cursor-pointer"
+              >
+                {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                {listening ? "Listening..." : "Dictate (hi-IN)"}
+              </button>
+            </div>
+            {voiceStatus && <div className="text-xs text-rose-600">{voiceStatus}</div>}
+            <button
+              type="submit"
+              disabled={importing}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] text-white px-5 py-2.5 text-xs font-bold cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" />
+              {importing ? "Processing..." : "Mask PII, Map Taxonomy & Check Duplicates"}
+            </button>
+          </form>
+        ) : (
         <div className="rounded-xl bg-white border border-slate-200 p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
@@ -203,6 +361,7 @@ export default function DataImportPage() {
             </div>
           )}
         </div>
+        )}
 
         {lastBatch && (
           <div className="rounded-xl bg-white border border-slate-200 p-5 space-y-3">

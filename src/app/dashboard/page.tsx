@@ -30,6 +30,12 @@ interface OverviewData {
     actionsImplemented: number;
     totalActions: number;
     highRiskDistrictsCount: number;
+    classificationF1: number;
+    reviewAcceptanceRate: number;
+    timeToIdentifyHours: number;
+    actionClosureRate: number;
+    slaBreachedSample: number;
+    prematureClosureSample: number;
   };
   highRiskDistricts: Array<{ name: string; total: number; repeat: number; repeatRate: number }>;
   monthlyTrends: Array<{ month: string; total: number; repeat: number; firstTime: number }>;
@@ -160,6 +166,40 @@ export default function DashboardOverviewPage() {
           </div>
         ) : (
           <>
+            {/* P1 Success Measures Strip */}
+            <div className="rounded-xl bg-[#0F172A] text-white p-4 grid grid-cols-2 sm:grid-cols-5 gap-4">
+              <div>
+                <div className="text-[11px] text-slate-400">Classification F1</div>
+                <div className="text-xl font-bold text-white tabular-nums">
+                  {data.kpis.classificationF1.toFixed(2)}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-400">Root-Cause Acceptance</div>
+                <div className="text-xl font-bold text-emerald-400 tabular-nums">
+                  {data.kpis.reviewAcceptanceRate}%
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-400">Repeat Complaint Rate</div>
+                <div className="text-xl font-bold text-amber-300 tabular-nums">
+                  {data.kpis.repeatRate}%
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-400">Time to Identify Issue</div>
+                <div className="text-xl font-bold text-blue-300 tabular-nums">
+                  {data.kpis.timeToIdentifyHours}h
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-400">Action Closure Rate</div>
+                <div className="text-xl font-bold text-teal-300 tabular-nums">
+                  {data.kpis.actionClosureRate}%
+                </div>
+              </div>
+            </div>
+
             {/* 8 KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[

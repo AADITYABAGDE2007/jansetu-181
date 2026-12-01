@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRootCause } from "@/lib/platform-store";
+import { verifyOfficerRequest } from "@/lib/server-auth";
 import { RootCauseFinding } from "@/lib/domain-types";
 
 const ALLOWED: RootCauseFinding["verificationStatus"][] = [
@@ -14,11 +15,24 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const auth = await verifyOfficerRequest(req, [
+      "state_admin",
+      "department_officer",
+      "district_officer",
+    ]);
+    if (!auth.ok) {
+      return NextResponse.json({ error: auth.error }, { status: auth.status });
+    }
+
     const { id } = await context.params;
     const body = await req.json();
     const status = body.status as RootCauseFinding["verificationStatus"];
     const officerNotes = typeof body.officerNotes === "string" ? body.officerNotes.slice(0, 500) : "";
-    const actorEmail = typeof body.actorEmail === "string" ? body.actorEmail : "officer@mp.demo.gov.in";
+    const actorEmail = auth.actor.authenticatedViaSupabase
+      ? auth.actor.email
+      : typeof body.actorEmail === "string"
+      ? body.actorEmail
+      : auth.actor.email;
     const modifiedCause = typeof body.modifiedCause === "string" ? body.modifiedCause : undefined;
 
     if (!ALLOWED.includes(status)) {

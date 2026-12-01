@@ -29,7 +29,45 @@ const STOP_WORDS = new Set([
   "we",
   "this",
   "that",
+  "में",
+  "से",
+  "को",
+  "का",
+  "की",
+  "के",
+  "है",
+  "हैं",
+  "नहीं",
+  "रहा",
+  "रही",
 ]);
+
+// Cross-script Hindi/Hinglish -> English semantic bridge for TF-IDF matching
+const BILINGUAL_SYNONYMS: Record<string, string> = {
+  "पानी": "water",
+  pani: "water",
+  "नल": "water",
+  "पेयजल": "water",
+  "बिजली": "electricity",
+  bijli: "electricity",
+  "ट्रांसफार्मर": "transformer",
+  "पेंशन": "pension",
+  "राशन": "ration",
+  "अनाज": "ration",
+  "अंगूठा": "biometric",
+  angutha: "biometric",
+  "नामांतरण": "mutation",
+  namantaran: "mutation",
+  "छात्रवृत्ति": "scholarship",
+  "गाँव": "village",
+  gaon: "village",
+  "नाली": "drain",
+  naali: "drain",
+  "कचरा": "waste",
+  kachra: "waste",
+  "दिनों": "days",
+  din: "days",
+};
 
 export function normalizeText(input: string): string[] {
   return input
@@ -37,7 +75,9 @@ export function normalizeText(input: string): string[] {
     .replace(/\[[^\]]+\]/g, " ")
     .replace(/[^a-z0-9\u0900-\u097f\s]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
+    .filter((w) => w.length > 1 && !STOP_WORDS.has(w))
+    .map((w) => BILINGUAL_SYNONYMS[w] ?? w)
+    .filter((w) => w.length > 2);
 }
 
 export function computeTfIdfCosine(textA: string, textB: string): number {

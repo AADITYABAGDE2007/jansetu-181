@@ -16,7 +16,7 @@ const ALL_STATUSES: ActionStatus[] = [
 ];
 
 export default function ActionsPage() {
-  const { user } = useDemoSession();
+  const { user, accessToken } = useDemoSession();
   const [actions, setActions] = useState<PreventiveAction[]>([]);
   const [selected, setSelected] = useState<PreventiveAction | null>(null);
   const [status, setStatus] = useState<ActionStatus>("In Progress");
@@ -40,9 +40,11 @@ export default function ActionsPage() {
     e.preventDefault();
     if (!selected) return;
     setSaving(true);
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
     const res = await fetch(`/api/actions/${selected.id}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({
         status,
         note,
