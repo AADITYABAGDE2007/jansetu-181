@@ -1,13 +1,85 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getPlatformState } from "@/lib/platform-store";
 import { redactPII } from "@/lib/pii-redactor";
 import { classifyAndClusterGrievance } from "@/lib/nlp-engine";
 import { addGrievanceAndLog, getDashboardData } from "@/lib/store";
-import {
-  AuditLogEntry,
-  DistrictName,
-  Grievance,
-  RootCauseCluster,
-} from "@/lib/types";
+import { AuditLogEntry, DistrictName, Grievance, RootCauseCluster } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const state = getPlatformState();
+
+  const q = (searchParams.get("q") ?? "").trim().toLowerCase();
+  const department = searchParams.get("department") ?? "ALL";
+  const district = searchParams.get("district") ?? "ALL";
+  const block = searchParams.get("block") ?? "ALL";
+  const category = searchParams.get("category") ?? "ALL";
+  const status = searchParams.get("status") ?? "ALL";
+  const repeat = searchParams.get("repeat") ?? "ALL";
+  const dateFrom = searchParams.get("dateFrom") ?? "";
+  const dateTo = searchParams.get("dateTo") ?? "";
+  const sort = searchParams.get("sort") ?? "newest";
+  const page = Math.max(1, Number(searchParams.get("page") ?? 1));
+  const pageSize = Math.min(100, Math.max(5, Number(searchParams.get("pageSize") ?? 20)));
+
+  let items = state.grievances;
+
+  if (q) {
+    items = items.filter(
+      (g) =>
+        g.grievanceCode.toLowerCase().includes(q) ||
+        g.maskedDescription.toLowerCase().includes(q) ||
+        g.village.toLowerCase().includes(q) ||
+        g.repeatGroupId.toLowerCase().includes(q)
+    );
+  }
+  if (department !== "ALL") items = items.filter((g) => g.department === department);
+  if (district !== "ALL") items = items.filter((g) => g.district === district);
+  if (block !== "ALL") items = items.filter((g) => g.block === block);
+  if (category !== "ALL") items = items.filter((g) => g.category === category);
+  if (status !== "ALL") items = items.filter((g) => g.status === status);
+  if (repeat === "repeat") items = items.filter((g) => g.isRepeat);
+  if (repeat === "first") items = items.filter((g) => !g.isRepeat);
+
+  if (dateFrom) {
+    const fromTs = new Date(dateFrom).getTime();
+    if (!Number.isNaN(fromTs)) {
+      items = items.filter((g) => new Date(g.submissionDate).getTime() >= fromTs);
+    }
+  }
+  if (dateTo) {
+    const toTs = new Date(dateTo).getTime() + 86400000;
+    if (!Number.isNaN(toTs)) {
+      items = items.filter((g) => new Date(g.submissionDate).getTime() <= toTs);
+    }
+  }
+
+  const sorted = [...items];
+  if (sort === "oldest") {
+    sorted.sort((a, b) => new Date(a.submissionDate).getTime() - new Date(b.submissionDate).getTime());
+  } else if (sort === "similarity") {
+    sorted.sort((a, b) => b.similarityScore - a.similarityScore);
+  } else {
+    sorted.sort((a, b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+  }
+
+  const total = sorted.length;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * pageSize;
+
+  return NextResponse.json({
+    items: sorted.slice(start, start + pageSize),
+    pagination: {
+      page: safePage,
+      pageSize,
+      total,
+      totalPages,
+    },
+  });
+}
 
 const ALLOWED_DISTRICTS: DistrictName[] = [
   "Indore",
@@ -40,10 +112,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Deterministic Pre-LLM Privacy Shield
     const redaction = redactPII(rawText);
-
-    // 2. Bilingual Classification & Root-Cause Cluster Matching
     const { clusters } = await getDashboardData();
     const nlp = await classifyAndClusterGrievance(
       redaction.redactedText,
@@ -67,7 +136,7 @@ export async function POST(req: NextRequest) {
       newCluster = {
         id: assignedClusterId,
         indexCode,
-        title: `${nlp.category.toUpperCase()} — ${nlp.blockWard.toUpperCase()}`,
+        title: `${nlp.category} — ${nlp.blockWard}`,
         department: nlp.department,
         district: nlp.district,
         blockWard: nlp.blockWard,
@@ -138,18 +207,6 @@ export async function POST(req: NextRequest) {
       },
     ];
 
-    if (redaction.redactedCount > 0) {
-      auditEntries.push({
-        id: `AUD-${Math.floor(1000 + Math.random() * 9000)}`,
-        timestamp: now,
-        actor: "PII_SHIELD",
-        action: "PRE_LLM_REDACTION",
-        targetId: grievanceId,
-        details: `Redacted ${redaction.redactedCount} sensitive token(s): ${redaction.redactedTypes.join(", ")}.`,
-        guardrailNote: "Identities stripped before AI classification.",
-      });
-    }
-
     await addGrievanceAndLog(
       grievance,
       redaction.redactedCount,
@@ -164,8 +221,7 @@ export async function POST(req: NextRequest) {
       redaction,
       updatedDashboard: await getDashboardData(),
     });
-  } catch (err) {
-    console.error("Grievance ingestion error:", err);
+  } catch {
     return NextResponse.json(
       { error: "Failed to process grievance." },
       { status: 500 }
